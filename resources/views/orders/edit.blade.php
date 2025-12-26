@@ -6,7 +6,7 @@
 <div class="card">
     <div class="card-header">
         <h2>Editar Pedido: {{ $order->order_number }}</h2>
-        <p style="color: #666; margin: 5px 0; font-size: 14px;">Estado actual: <strong class="status-{{ $order->status }}">{{ ucfirst($order->status) }}</strong></p>
+        <p style="color: #666; margin: 5px 0; font-size: 14px;">Estado actual: <strong class="status-{{ $order->status->value }}">{{ $order->status->label() }}</strong></p>
     </div>
 
     <form action="{{ route('orders.update', $order) }}" method="POST">

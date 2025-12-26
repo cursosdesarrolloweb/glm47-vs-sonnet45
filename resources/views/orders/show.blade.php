@@ -12,8 +12,8 @@
                 <p style="color: #666; margin: 5px 0;">Creado: {{ $order->created_at->format('d/m/Y H:i') }}</p>
             </div>
             <div style="text-align: right;">
-                <span class="badge badge-{{ $order->status === 'entregado' ? 'success' : ($order->status === 'cancelado' ? 'danger' : ($order->status === 'enviado' ? 'info' : 'warning')) }}" style="font-size: 14px; padding: 10px 20px;">
-                    {{ ucfirst($order->status) }}
+                <span class="badge badge-{{ $order->status->value === 'entregado' ? 'success' : ($order->status->value === 'cancelado' ? 'danger' : ($order->status->value === 'enviado' ? 'info' : 'warning')) }}" style="font-size: 14px; padding: 10px 20px;">
+                    {{ $order->status->label() }}
                 </span>
             </div>
         </div>
@@ -83,7 +83,7 @@
 </div>
 
 <!-- CAMBIAR ESTADO -->
-@if(!in_array($order->status, ['entregado', 'cancelado']))
+@if(!in_array($order->status->value, ['entregado', 'cancelado']))
     <div class="card" style="margin-top: 30px; background-color: #f0f8ff;">
         <div class="card-header">
             <h3>Cambiar Estado</h3>
@@ -97,9 +97,9 @@
                 <label for="status">Nuevo Estado:</label>
                 <select id="status" name="status" required>
                     <option value="">-- Selecciona un estado --</option>
-                    <option value="pendiente" @selected($order->status === 'pendiente')>Pendiente</option>
-                    <option value="confirmado" @selected($order->status === 'confirmado')>Confirmado</option>
-                    <option value="enviado" @selected($order->status === 'enviado')>Enviado</option>
+                    <option value="pendiente" @selected($order->status->value === 'pendiente')>Pendiente</option>
+                    <option value="confirmado" @selected($order->status->value === 'confirmado')>Confirmado</option>
+                    <option value="enviado" @selected($order->status->value === 'enviado')>Enviado</option>
                     <option value="entregado">Entregado</option>
                     <option value="cancelado">Cancelado</option>
                 </select>
@@ -143,11 +143,11 @@
 
 <!-- ACCIONES -->
 <div class="actions" style="margin-top: 30px; margin-bottom: 30px;">
-    @if($order->status === 'pendiente' || $order->status === 'confirmado')
+    @if($order->isEditable())
         <a href="{{ route('orders.edit', $order) }}" class="btn btn-secondary">Editar Pedido</a>
     @endif
 
-    @if($order->status === 'pendiente')
+    @if($order->isDeletable())
         <form action="{{ route('orders.destroy', $order) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar este pedido? Esta acción no se puede deshacer.');">
             @csrf
             @method('DELETE')

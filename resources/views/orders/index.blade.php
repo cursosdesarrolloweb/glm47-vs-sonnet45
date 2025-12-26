@@ -73,8 +73,8 @@
                         <td>{{ $order->customer_email }}</td>
                         <td class="text-right"><strong>${{ number_format($order->total, 2) }}</strong></td>
                         <td>
-                            <span class="badge badge-{{ $order->status === 'entregado' ? 'success' : ($order->status === 'cancelado' ? 'danger' : ($order->status === 'enviado' ? 'info' : 'warning')) }}">
-                                {{ ucfirst($order->status) }}
+                            <span class="badge badge-{{ $order->status->value === 'entregado' ? 'success' : ($order->status->value === 'cancelado' ? 'danger' : ($order->status->value === 'enviado' ? 'info' : 'warning')) }}">
+                                {{ $order->status->label() }}
                             </span>
                         </td>
                         <td>{{ $order->created_at->format('d/m/Y H:i') }}</td>
@@ -82,7 +82,7 @@
                             <div class="actions">
                                 <a href="{{ route('orders.show', $order) }}" class="btn btn-primary btn-sm">Ver</a>
                                 <a href="{{ route('orders.edit', $order) }}" class="btn btn-secondary btn-sm">Editar</a>
-                                @if($order->status === 'pendiente')
+                                @if($order->isDeletable())
                                     <form action="{{ route('orders.destroy', $order) }}" method="POST" style="display:inline;" onsubmit="return confirm('¿Eliminar este pedido?');">
                                         @csrf
                                         @method('DELETE')
