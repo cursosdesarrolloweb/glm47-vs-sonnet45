@@ -40,7 +40,7 @@ Ambos modelos recibieron el mismo prompt:
 
 ## Más Información
 
-Lee el artículo completo de la comparativa en [cursosdesarrolloweb.es](https://www.cursosdesarrolloweb.es)
+Lee el artículo completo de la comparativa en [GLM 4.7 vs Claude Sonnet 4.5: Refactorizando un Controlador Laravel](https://www.cursosdesarrolloweb.es/blog/glm-47-vs-claude-sonnet-45-refactorizando-un-controlador-laravel)
 
 ## Aprende a usar GLM 4.7 con Claude Code
 
